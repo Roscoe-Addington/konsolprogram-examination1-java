@@ -21,6 +21,7 @@ Antal behandlingar: 3
 ## Felsökning
 Ett fel jag stötte på var i min första version av Lakemedelsbehandling.java i metoden ```aterfallsrisk()```. AI upptäckte felet i min kod vid granskning.
 
+
 ```
 @Override
 public String aterfallsrisk() {
@@ -34,11 +35,42 @@ I Main skapades objektet med "SSRI" som läkemedel:
 
 Fältet `lakemedel`innehöll alltså redan "SSRI", och sedan lades "(SSRI)" till direkt efter, utan mellanslag, därav resultat:
 
-```P2 får SSRI(SSRI) snabb effekt men hög återfallsrisk när behandlingen avslutas.```
+```
+P2 får SSRI(SSRI) snabb effekt men hög återfallsrisk när behandlingen avslutas.```
 
 Jag tog bort "(SSRI)", så att bara fältet bestämmer läkemedelsnamnet. Jag lade också till "som ger" så att meningen belv komplett.
+```
 
-## Hjälpmedel 
+### Ett annat fel var på räknaren 
+
+Räknaren visade rätt siffra av fel anledning. Utskriften visade "Antal behandlingar: 3", vilket såg rätt ut. AI  upptäckte detta när jag skulle granskade koden; jag testade med en fjärde behandling och räknaren visade fortfarande 3. 
+
+Före:
+```
+private static int antalBehandlingar = 3;
+
+ else {
+    this.veckor = 1;
+    antalBehandlingar++;
+    System.out.println(...);
+```
+Orsaken var att två saker samverkade:
+- räknaren startade på 3 i stället för 0
+- antalBehandlingar++ låg i else, så den ökade bara när veckorna var felaktiga. Alla mina objekt hade giltiga veckor, så räknaren ändrades aldrig. 
+
+Efter:
+``` 
+private static int antalBehandlingar = 0; 
+
+    }
+    antalBehandlingar++;
+}
+```
+För att lösa detta ändrade jag startvärdet till 0, och satte ++ efter if/else, så att den körs för varje objekt som skapas.
+Lärdomen är att en rätt utskrift inte betyder inte att koden är rätt. 
+
+
+## Hjälpmedel
 Jag använde mig av AI och studieguiden. 
 Studieguiden hjälpte med strukturen och hade tydliga krav. AI var till stor hjälp med kodförslag och fungerade bra som bollplank.
 
