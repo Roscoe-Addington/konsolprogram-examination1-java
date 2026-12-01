@@ -1,6 +1,6 @@
 public abstract class Behandling{
     private static final int MAX_VECKOR = 12;
-    private static int antalBehandlingar = 3;
+    private static int antalBehandlingar = 0;
 
     private final String patientkod;
     private int veckor;
@@ -11,10 +11,11 @@ public abstract class Behandling{
             this.veckor = veckor;
         } else {
             this.veckor = 1;
-            antalBehandlingar++;
+
             System.out.println("Ogiltig behandlingstid för " + patientkod + ". Sätts till 1 vecka.");
 
         }
+        antalBehandlingar++;
     }
     public String getPatientkod(){
         return patientkod;
